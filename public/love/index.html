@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <base href="/love/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>十二系情感人设测试</title>
+  <script>
+  /* 分享参数保持：记下进入时的 sharecode，站内跳转后重新带回地址栏，
+     使用户从任意页面复制或转发的链接都是完整可用的分享链接。 */
+  (function(){try{
+  var KEY='quiz_share_code';
+  var found=/[?&]sharecode=([^&#]+)/.exec(location.search);
+  if(found){try{localStorage.setItem(KEY,found[1]);}catch(e){}}
+  var code=null;try{code=localStorage.getItem(KEY);}catch(e){}
+  if(!code)return;
+  function withCode(url){try{
+  var target=new URL(url,location.href);
+  if(target.searchParams.get('sharecode')===code)return null;
+  target.searchParams.set('sharecode',code);
+  return target.pathname+target.search+(target.hash||'');
+  }catch(e){return null;}}
+  var current=withCode(location.href);
+  if(current)history.replaceState(history.state,'',current);
+  ['pushState','replaceState'].forEach(function(name){
+  var original=history[name];
+  if(typeof original!=='function')return;
+  history[name]=function(state,title,url){
+  if(url!=null){var fixed=withCode(url);if(fixed)url=fixed;}
+  return original.call(history,state,title,url);};
+  });
+  }catch(e){}})();
+  </script>
+  <style>
+    /* 首屏关键样式内联：JS 未执行前即可见（弥散渐变浅色质感） */
+    html, body { height: 100%; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+      color: #35312c;
+      background-color: #faf7f2;
+      background-image:
+        linear-gradient(180deg, rgba(250, 247, 242, 0) 560px, #faf7f2 880px),
+        radial-gradient(52% 300px at 16% 70px, rgba(248, 196, 205, 0.42) 0%, rgba(248, 196, 205, 0) 72%),
+        radial-gradient(48% 280px at 86% 140px, rgba(252, 211, 176, 0.40) 0%, rgba(252, 211, 176, 0) 72%),
+        radial-gradient(56% 280px at 8% 400px, rgba(197, 205, 246, 0.30) 0%, rgba(197, 205, 246, 0) 72%),
+        radial-gradient(60% 300px at 92% 480px, rgba(224, 190, 238, 0.32) 0%, rgba(224, 190, 238, 0) 72%),
+        radial-gradient(70% 260px at 50% 660px, rgba(255, 228, 214, 0.30) 0%, rgba(255, 228, 214, 0) 72%);
+      background-repeat: no-repeat;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+  </style>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- 首屏：3:4 高级质感封面卡（静态内容，JS 失败时仍可辨识） -->
+    <section id="viewStart" class="view active">
+      <div class="cover-card">
+        <span class="cover-blob cb1"></span>
+        <span class="cover-blob cb2"></span>
+        <span class="cover-blob cb3"></span>
+        <span class="cover-blob cb4"></span>
+        <span class="cover-spark sp-a">✦</span>
+        <span class="cover-spark sp-b">✦</span>
+        <span class="cover-spark sp-c">✧</span>
+        <span class="cover-spark sp-d">✦</span>
+        <div class="cover-in">
+          <div class="cover-topline"><span class="tl-line"></span><span class="cover-kicker">LOVE MOODS · TWELVE</span><span class="tl-line"></span></div>
+          <div class="cover-heading">
+            <div class="cover-title">十二系</div>
+            <div class="cover-title cover-title-main"><span class="accent">情感人设</span>测试</div>
+          </div>
+          <div class="cover-sub">TWELVE MOODS OF LOVE</div>
+          <div class="cover-divider"><span class="dv-diamond"></span></div>
+          <p class="cover-q">你是哪一系？</p>
+          <div class="cover-types">
+            <span class="ct"><span class="e">🌍</span>重力系</span>
+            <span class="ct"><span class="e">🎈</span>浮力系</span>
+            <span class="ct"><span class="e">📡</span>电波系</span>
+            <span class="ct"><span class="e">🌊</span>深海系</span>
+            <span class="ct"><span class="e">🌙</span>月光系</span>
+            <span class="ct"><span class="e">💣</span>地雷系</span>
+            <span class="ct"><span class="e">🥀</span>郁娇系</span>
+            <span class="ct"><span class="e">🦔</span>傲沉系</span>
+            <span class="ct"><span class="e">🧊</span>清醒系</span>
+            <span class="ct"><span class="e">🛡️</span>守护系</span>
+            <span class="ct"><span class="e">🧸</span>依赖系</span>
+            <span class="ct"><span class="e">🪶</span>轻浮系</span>
+          </div>
+          <div class="cover-stats">
+            <div><div class="num">45</div><div class="lab">道题目</div></div>
+            <div><div class="num">12</div><div class="lab">系人设</div></div>
+            <div><div class="num">12</div><div class="lab">种题型</div></div>
+          </div>
+          <div class="cover-foot">THE TWELVE MOODS OF LOVE · 2026</div>
+        </div>
+      </div>
+      <div id="lastResult" class="last-card" style="display:none;"></div>
+      <div class="gender-row">
+        <span class="gender-label">先确认性别</span>
+        <div class="gender-seg">
+          <button id="genderF" type="button" class="gender-chip on">女生</button>
+          <button id="genderM" type="button" class="gender-chip">男生</button>
+        </div>
+      </div>
+      <div style="margin-top: 18px;">
+        <input id="accessCode" maxlength="32" aria-label="8 位授权码" autocapitalize="characters" autocomplete="off" placeholder="输入 8 位授权码">
+        <button id="startBtn" type="button" class="btn btn-primary">开始测试 →</button>
+        <div class="auth-tools"><button type="button" id="resumeBtn" hidden></button><button type="button" id="lookup">查看我的报告</button></div>
+        <p class="tip-text">首次开始后，授权码仅用于本测评 · 报告保留 24 小时</p>
+      </div>
+      <p class="section-title">· 十二系人设 ·</p>
+      <div id="typeGrid" class="type-grid">
+        <!-- 静态占位：JS 就绪后替换 -->
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🌍</div><div class="n">重力系</div><div class="s">爱得太重，把对方当归宿</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🎈</div><div class="n">浮力系</div><div class="s">靠得近，也浮得走</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">📡</div><div class="n">电波系</div><div class="s">活在自己的频道</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🌊</div><div class="n">深海系</div><div class="s">情绪全封在海底</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🌙</div><div class="n">月光系</div><div class="s">温柔但保持距离</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">💣</div><div class="n">地雷系</div><div class="s">表面没事内心已炸</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🥀</div><div class="n">郁娇系</div><div class="s">敏感细腻像阴天</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🦔</div><div class="n">傲沉系</div><div class="s">嘴硬心软口是心非</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🧊</div><div class="n">清醒系</div><div class="s">理性清醒随时抽身</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🛡️</div><div class="n">守护系</div><div class="s">把照顾你当成日常</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🧸</div><div class="n">依赖系</div><div class="s">重心放在别人身上</div></div></div>
+        <div class="type-chip"><div class="type-chip-in"><div class="e">🪶</div><div class="n">轻浮系</div><div class="s">很会撩但难认真</div></div></div>
+      </div>
+      <p class="tip-text">测试结果仅供娱乐与自我觉察参考，不用于心理或医学诊断。<br />约需 6-8 分钟 · 支持返回修改答案</p>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="viewQuiz" class="view">
+      <header class="quiz-header">
+        <div class="qh-title">十二系情感人设测试</div>
+      </header>
+      <div class="quiz-top">
+        <div id="quizCount" class="quiz-count">1<small> / 45</small></div>
+        <div id="quizKind" class="quiz-kind">场景题</div>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="qCard" class="q-card"></div>
+      <div class="quiz-nav">
+        <button id="backBtn" type="button" class="nav-btn nav-prev" disabled>
+          <span class="nav-ico">←</span><span class="nav-label">上一题</span>
+        </button>
+        <span id="navTip" class="nav-tip">选一项，自动进入下一题</span>
+        <button id="confirmBtn" type="button" class="nav-btn nav-next" style="display:none;">
+          <span class="nav-label">确认</span><span class="nav-ico">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 分析过渡页 -->
+    <section id="viewAnalyzing" class="view">
+      <div class="analyzing">
+        <div id="analyzeEmoji" class="analyze-emoji">💘</div>
+        <div id="analyzeText" class="analyze-text">正在解析你的十二系人设</div>
+        <div id="analyzeDots" class="analyze-dots">正在回放你的 45 个瞬间…</div>
+      </div>
+    </section>
+
+    <!-- 报告页 -->
+    <section id="viewResult" class="view">
+      <div id="resultHero" class="result-hero"></div>
+
+      <div id="rPersonas" class="r-card"></div>
+      <div id="rRadar" class="r-card"></div>
+      <div id="rSyn" class="r-card"></div>
+      <div id="rIntro" class="r-card"></div>
+      <div id="rBehavior" class="r-card"></div>
+      <div id="rStrength" class="r-card"></div>
+      <div id="rPitfall" class="r-card"></div>
+      <div id="rDims" class="r-card"></div>
+      <div id="rNeed" class="r-card"></div>
+      <div id="rCompat" class="r-card"></div>
+      <div id="rGrowth" class="r-card"></div>
+
+      <div class="result-actions">
+        <button id="saveBtn" type="button" class="btn btn-primary save-action">
+          <span class="sa-main">💾 保存结果海报</span>
+          <span class="sa-sub">仅保存当前结果卡片，适合分享</span>
+        </button>
+        <button id="saveLongBtn" type="button" class="btn btn-ghost save-action">
+          <span class="sa-main">🖼️ 保存完整长图</span>
+          <span class="sa-sub">保存全部分析结果、雷达与解读</span>
+        </button>
+        <button id="returnBtn" type="button" class="btn btn-ghost">返回首页</button>
+        <p id="tipText" class="tip-text">阅读提示<br>这份报告帮助你看见更自然、更容易发挥的优势方向。结果用于自我探索，不代表能力上限，也不作为智力测验、心理诊断或职业录取依据。<br>时间戳：<span id="stamp"></span></p>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="assets/profiles.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

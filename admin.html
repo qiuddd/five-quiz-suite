@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>测评管理 · 天赋密码研究所</title>
+<script>
+/* 分享参数保持：后台内部跳转同样保留 sharecode，避免刷新或转发后失去访问权限。 */
+(function(){try{
+var KEY='quiz_share_code';
+var found=/[?&]sharecode=([^&#]+)/.exec(location.search);
+if(found){try{localStorage.setItem(KEY,found[1]);}catch(e){}}
+var code=null;try{code=localStorage.getItem(KEY);}catch(e){}
+if(!code)return;
+function withCode(url){try{
+var target=new URL(url,location.href);
+if(target.searchParams.get('sharecode')===code)return null;
+target.searchParams.set('sharecode',code);
+return target.pathname+target.search+(target.hash||'');
+}catch(e){return null;}}
+var current=withCode(location.href);
+if(current)history.replaceState(history.state,'',current);
+['pushState','replaceState'].forEach(function(name){
+var original=history[name];
+if(typeof original!=='function')return;
+history[name]=function(state,title,url){
+if(url!=null){var fixed=withCode(url);if(fixed)url=fixed;}
+return original.call(history,state,title,url);};
+});
+}catch(e){}})();
+</script>
+</head>
+<body><div id="admin"></div><script type="module" src="/src/admin.mjs"></script></body>
+</html>

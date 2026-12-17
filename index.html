@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111127">
+<title>天赋密码研究所</title>
+<meta name="description" content="用 45 道互动题，探索自己的十种天赋倾向。">
+<script>
+/* 分享参数保持：记下进入时的 sharecode，站内跳转后重新带回地址栏，
+   使用户从任意页面复制或转发的链接都是完整可用的分享链接。 */
+(function(){try{
+var KEY='quiz_share_code';
+var found=/[?&]sharecode=([^&#]+)/.exec(location.search);
+if(found){try{localStorage.setItem(KEY,found[1]);}catch(e){}}
+var code=null;try{code=localStorage.getItem(KEY);}catch(e){}
+if(!code)return;
+function withCode(url){try{
+var target=new URL(url,location.href);
+if(target.searchParams.get('sharecode')===code)return null;
+target.searchParams.set('sharecode',code);
+return target.pathname+target.search+(target.hash||'');
+}catch(e){return null;}}
+var current=withCode(location.href);
+if(current)history.replaceState(history.state,'',current);
+['pushState','replaceState'].forEach(function(name){
+var original=history[name];
+if(typeof original!=='function')return;
+history[name]=function(state,title,url){
+if(url!=null){var fixed=withCode(url);if(fixed)url=fixed;}
+return original.call(history,state,title,url);};
+});
+}catch(e){}})();
+</script>
+</head>
+<body><div id="app"></div><script type="module" src="/src/main.mjs"></script></body>
+</html>
+

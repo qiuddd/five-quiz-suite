@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "vite": "^8.3.8",
+    "vue": "^3.5.46"
+  },
+  "name": "talent-odyssey",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node precompress.mjs",
+    "start": "node server.mjs",
+    "codes": "node server.mjs codes",
+    "admin": "node server.mjs"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0"
+  }
+}
